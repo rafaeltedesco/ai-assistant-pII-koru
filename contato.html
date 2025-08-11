@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Contato - Assistente de IA</title>
+		<link rel="stylesheet" href="style.css" />
+		<style>
+			/* Estilos específicos para a página de contato */
+			.contact-container {
+				max-width: 900px;
+				margin: 0 auto;
+				background: white;
+				border-radius: 12px;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+				overflow: hidden;
+			}
+
+			.contact-header {
+				background: linear-gradient(135deg, #2c3e50, #34495e);
+				color: white;
+				padding: 40px;
+				text-align: center;
+			}
+
+			.contact-header h1 {
+				font-size: 32px;
+				margin-bottom: 10px;
+				font-weight: 300;
+			}
+
+			.contact-header p {
+				opacity: 0.9;
+				font-size: 16px;
+				max-width: 500px;
+				margin: 0 auto;
+			}
+
+			.contact-content {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 40px;
+				padding: 40px;
+			}
+
+			.contact-form {
+				background: #f8f9fa;
+				padding: 30px;
+				border-radius: 8px;
+				border: 1px solid #e9ecef;
+			}
+
+			.contact-form h2 {
+				color: #2c3e50;
+				margin-bottom: 20px;
+				font-size: 24px;
+				font-weight: 500;
+			}
+
+			.form-group {
+				margin-bottom: 20px;
+			}
+
+			.form-group label {
+				display: block;
+				margin-bottom: 8px;
+				color: #2c3e50;
+				font-weight: 500;
+				font-size: 14px;
+			}
+
+			.form-group input,
+			.form-group textarea,
+			.form-group select {
+				width: 100%;
+				padding: 12px;
+				border: 2px solid #e9ecef;
+				border-radius: 6px;
+				font-size: 14px;
+				transition: all 0.3s ease;
+				font-family: inherit;
+			}
+
+			.form-group input:focus,
+			.form-group textarea:focus,
+			.form-group select:focus {
+				outline: none;
+				border-color: #3498db;
+				box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+			}
+
+			.form-group textarea {
+				resize: vertical;
+				min-height: 120px;
+			}
+
+			.submit-btn {
+				background: linear-gradient(135deg, #3498db, #2980b9);
+				color: white;
+				border: none;
+				padding: 15px 30px;
+				border-radius: 6px;
+				font-size: 16px;
+				font-weight: 500;
+				cursor: pointer;
+				transition: all 0.3s ease;
+				width: 100%;
+			}
+
+			.submit-btn:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+			}
+
+			.contact-info {
+				padding: 30px;
+			}
+
+			.contact-info h2 {
+				color: #2c3e50;
+				margin-bottom: 20px;
+				font-size: 24px;
+				font-weight: 500;
+			}
+
+			.info-item {
+				display: flex;
+				align-items: center;
+				margin-bottom: 20px;
+				padding: 15px;
+				background: #f8f9fa;
+				border-radius: 8px;
+				border-left: 4px solid #3498db;
+			}
+
+			.info-item .icon {
+				font-size: 20px;
+				margin-right: 15px;
+				color: #3498db;
+				min-width: 30px;
+			}
+
+			.info-item .content h3 {
+				color: #2c3e50;
+				font-size: 16px;
+				font-weight: 500;
+				margin-bottom: 5px;
+			}
+
+			.info-item .content p {
+				color: #6c757d;
+				font-size: 14px;
+				margin: 0;
+			}
+
+			.social-links {
+				margin-top: 30px;
+			}
+
+			.social-links h3 {
+				color: #2c3e50;
+				margin-bottom: 15px;
+				font-size: 18px;
+			}
+
+			.social-buttons {
+				display: flex;
+				gap: 10px;
+				flex-wrap: wrap;
+			}
+
+			.social-btn {
+				display: inline-flex;
+				align-items: center;
+				padding: 10px 15px;
+				background: #f8f9fa;
+				border: 2px solid #e9ecef;
+				border-radius: 6px;
+				text-decoration: none;
+				color: #2c3e50;
+				font-size: 14px;
+				font-weight: 500;
+				transition: all 0.3s ease;
+			}
+
+			.social-btn:hover {
+				background: #3498db;
+				color: white;
+				border-color: #3498db;
+				transform: translateY(-2px);
+			}
+
+			.social-btn .icon {
+				margin-right: 8px;
+				font-size: 16px;
+			}
+
+			.back-link {
+				position: absolute;
+				top: 20px;
+				left: 20px;
+				background: rgba(255, 255, 255, 0.9);
+				color: #2c3e50;
+				padding: 10px 15px;
+				border-radius: 6px;
+				text-decoration: none;
+				font-weight: 500;
+				transition: all 0.3s ease;
+				backdrop-filter: blur(10px);
+			}
+
+			.back-link:hover {
+				background: white;
+				transform: translateY(-2px);
+				box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+			}
+
+			@media (max-width: 768px) {
+				.contact-content {
+					grid-template-columns: 1fr;
+					gap: 30px;
+					padding: 30px 20px;
+				}
+
+				.contact-header {
+					padding: 30px 20px;
+				}
+
+				.contact-header h1 {
+					font-size: 28px;
+				}
+
+				.social-buttons {
+					justify-content: center;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a href="index.html" class="back-link">← Voltar</a>
+
+		<div class="contact-container">
+			<!-- Cabeçalho -->
+			<header class="contact-header">
+				<h1>📧 Entre em Contato</h1>
+				<p>
+					Tem alguma dúvida, sugestão ou feedback? Adoraríamos ouvir de você!
+					Use o formulário abaixo ou entre em contato através dos nossos canais.
+				</p>
+			</header>
+
+			<!-- Conteúdo Principal -->
+			<div class="contact-content">
+				<!-- Formulário de Contato -->
+				<div class="contact-form">
+					<h2>Envie uma Mensagem</h2>
+					<form id="contactForm">
+						<div class="form-group">
+							<label for="name">Nome Completo *</label>
+							<input
+								type="text"
+								id="name"
+								name="name"
+								required
+								placeholder="Seu nome completo"
+							/>
+						</div>
+
+						<div class="form-group">
+							<label for="email">E-mail *</label>
+							<input
+								type="email"
+								id="email"
+								name="email"
+								required
+								placeholder="seu.email@exemplo.com"
+							/>
+						</div>
+
+						<div class="form-group">
+							<label for="subject">Assunto *</label>
+							<select id="subject" name="subject" required>
+								<option value="">Selecione um assunto</option>
+								<option value="duvida">Dúvida sobre o Assistente</option>
+								<option value="bug">Reportar Bug</option>
+								<option value="sugestao">Sugestão de Melhoria</option>
+								<option value="parceria">Parceria/Colaboração</option>
+								<option value="outro">Outro</option>
+							</select>
+						</div>
+
+						<div class="form-group">
+							<label for="message">Mensagem *</label>
+							<textarea
+								id="message"
+								name="message"
+								required
+								placeholder="Descreva detalhadamente sua mensagem..."
+							></textarea>
+						</div>
+
+						<button type="submit" class="submit-btn">Enviar Mensagem</button>
+					</form>
+				</div>
+
+				<!-- Informações de Contato -->
+				<div class="contact-info">
+					<h2>Outras Formas de Contato</h2>
+
+					<div class="info-item">
+						<div class="icon">📧</div>
+						<div class="content">
+							<h3>E-mail</h3>
+							<p>contato@assistente-ia.com</p>
+						</div>
+					</div>
+
+					<div class="info-item">
+						<div class="icon">⏰</div>
+						<div class="content">
+							<h3>Horário de Atendimento</h3>
+							<p>Segunda a Sexta: 9h às 18h<br />Fins de semana: 10h às 16h</p>
+						</div>
+					</div>
+
+					<div class="info-item">
+						<div class="icon">🌍</div>
+						<div class="content">
+							<h3>Localização</h3>
+							<p>São Paulo, Brasil<br />Atendimento remoto</p>
+						</div>
+					</div>
+
+					<div class="info-item">
+						<div class="icon">⚡</div>
+						<div class="content">
+							<h3>Tempo de Resposta</h3>
+							<p>
+								Até 24 horas em dias úteis<br />Até 48 horas em fins de semana
+							</p>
+						</div>
+					</div>
+
+					<!-- Links Sociais -->
+					<div class="social-links">
+						<h3>Siga-nos</h3>
+						<div class="social-buttons">
+							<a href="#" class="social-btn">
+								<span class="icon">📱</span>
+								WhatsApp
+							</a>
+							<a href="#" class="social-btn">
+								<span class="icon">📘</span>
+								LinkedIn
+							</a>
+							<a href="#" class="social-btn">
+								<span class="icon">🐦</span>
+								Twitter
+							</a>
+							<a href="#" class="social-btn">
+								<span class="icon">💻</span>
+								GitHub
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			// Funcionalidade do formulário de contato
+			document
+				.getElementById("contactForm")
+				.addEventListener("submit", function (e) {
+					e.preventDefault()
+
+					// Simular envio do formulário
+					const submitBtn = document.querySelector(".submit-btn")
+					const originalText = submitBtn.textContent
+
+					submitBtn.textContent = "Enviando..."
+					submitBtn.style.background = "#95a5a6"
+					submitBtn.disabled = true
+
+					setTimeout(() => {
+						alert("Mensagem enviada com sucesso! Retornaremos em breve.")
+						submitBtn.textContent = originalText
+						submitBtn.style.background =
+							"linear-gradient(135deg, #3498db, #2980b9)"
+						submitBtn.disabled = false
+
+						// Limpar formulário
+						document.getElementById("contactForm").reset()
+					}, 2000)
+				})
+
+			// Animação suave para os elementos
+			document.addEventListener("DOMContentLoaded", function () {
+				const items = document.querySelectorAll(".info-item, .form-group")
+				items.forEach((item, index) => {
+					item.style.opacity = "0"
+					item.style.transform = "translateY(20px)"
+					item.style.transition = "all 0.6s ease"
+
+					setTimeout(() => {
+						item.style.opacity = "1"
+						item.style.transform = "translateY(0)"
+					}, index * 100)
+				})
+			})
+		</script>
+	</body>
+</html>

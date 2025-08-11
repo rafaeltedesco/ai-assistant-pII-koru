@@ -1,73 +1,80 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assistente de IA</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <div class="container">
-        <!-- Cabeçalho -->
-        <header class="header">
-            <h1>🤖 Assistente de IA</h1>
-            <div class="api-key-section">
-                <div class="api-inputs-row">
-                    <div class="api-key-group">
-                        <label for="apiKey">OpenAI API Key:</label>
-                        <input
-                            type="password"
-                            id="apiKey"
-                            placeholder="Insira sua API Key aqui"
-                            autocomplete="off"
-                        >
-                    </div>
-                    <div class="model-group">
-                        <label for="modelSelect">Modelo:</label>
-                        <select id="modelSelect">
-                            <option value="gpt-4.1-nano">GPT-4.1 Nano</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </header>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Assistente de IA</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<div class="container">
+			<!-- Cabeçalho -->
+			<header class="header">
+				<div class="header-top">
+					<h1>🤖 Assistente de IA</h1>
+					<a href="contato.html" class="contact-link">📧 Contato</a>
+				</div>
+				<div class="api-key-section">
+					<div class="api-inputs-row">
+						<div class="api-key-group">
+							<label for="apiKey">OpenAI API Key:</label>
+							<input
+								type="password"
+								id="apiKey"
+								placeholder="Insira sua API Key aqui"
+								autocomplete="off"
+							/>
+						</div>
+						<div class="model-group">
+							<label for="modelSelect">Modelo:</label>
+							<select id="modelSelect">
+								<option value="gpt-4.1-nano">GPT-4.1 Nano</option>
+							</select>
+						</div>
+					</div>
+				</div>
+			</header>
 
-        <!-- Área Principal -->
-        <main class="main-content">
-            <!-- Seção de Pergunta -->
-            <section class="question-section">
-                <label for="questionInput">Faça sua pergunta:</label>
-                <div class="input-group">
-                    <textarea
-                        id="questionInput"
-                        placeholder="Digite sua pergunta aqui..."
-                        rows="3"
-                    ></textarea>
-                    <button id="askButton">Perguntar</button>
-                </div>
-            </section>
+			<!-- Área Principal -->
+			<main class="main-content">
+				<!-- Seção de Pergunta -->
+				<section class="question-section">
+					<label for="questionInput">Faça sua pergunta:</label>
+					<div class="input-group">
+						<textarea
+							id="questionInput"
+							placeholder="Digite sua pergunta aqui..."
+							rows="3"
+						></textarea>
+						<button id="askButton">Perguntar</button>
+					</div>
+				</section>
 
-            <!-- Seção de Resposta -->
-            <section class="response-section" id="responseSection" style="display: none;">
-                <h3>Resposta da IA:</h3>
-                <div class="response-content" id="responseContent">
-                    <!-- Resposta aparecerá aqui -->
-                </div>
-            </section>
+				<!-- Seção de Resposta -->
+				<section
+					class="response-section"
+					id="responseSection"
+					style="display: none"
+				>
+					<h3>Resposta da IA:</h3>
+					<div class="response-content" id="responseContent">
+						<!-- Resposta aparecerá aqui -->
+					</div>
+				</section>
 
-            <!-- Loading -->
-            <div class="loading" id="loading" style="display: none;">
-                <div class="spinner"></div>
-                <p>Processando sua pergunta...</p>
-            </div>
+				<!-- Loading -->
+				<div class="loading" id="loading" style="display: none">
+					<div class="spinner"></div>
+					<p>Processando sua pergunta...</p>
+				</div>
 
-            <!-- Mensagens de erro -->
-            <div class="error-message" id="errorMessage" style="display: none;">
-                <!-- Mensagens de erro aparecerão aqui -->
-            </div>
-        </main>
-    </div>
+				<!-- Mensagens de erro -->
+				<div class="error-message" id="errorMessage" style="display: none">
+					<!-- Mensagens de erro aparecerão aqui -->
+				</div>
+			</main>
+		</div>
 
-    <script src="script.js"></script>
-</body>
+		<script src="script.js"></script>
+	</body>
 </html>
