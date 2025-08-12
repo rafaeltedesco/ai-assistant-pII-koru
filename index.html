@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Assistente de IA</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Ícones do Font Awesome -->
+    <link rel="stylesheet" href="<https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css>">
 </head>
 <body>
     <div class="container">
@@ -29,6 +31,10 @@
                         </select>
                     </div>
                 </div>
+                <div class="save-key-option">
+                    <input type="checkbox" id="saveKey">
+                    <label for="saveKey">Salvar API Key localmente</label>
+                </div>
             </div>
         </header>
 
@@ -37,21 +43,53 @@
             <!-- Seção de Pergunta -->
             <section class="question-section">
                 <label for="questionInput">Faça sua pergunta:</label>
-                <div class="input-group">
+                <div class="textarea-wrapper">
                     <textarea
                         id="questionInput"
                         placeholder="Digite sua pergunta aqui..."
                         rows="3"
+                        maxlength="1000"
                     ></textarea>
-                    <button id="askButton">Perguntar</button>
+                    <div class="char-counter">
+                        <span id="charCount">0</span>/1000
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button id="askButton" class="primary-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Perguntar
+                    </button>
+                    <button id="clearButton" class="secondary-btn" style="display: none;">
+                        <i class="fas fa-broom"></i>
+                        Limpar
+                    </button>
                 </div>
             </section>
 
             <!-- Seção de Resposta -->
             <section class="response-section" id="responseSection" style="display: none;">
-                <h3>Resposta da IA:</h3>
+                <div class="response-header">
+                    <h3>Resposta da IA:</h3>
+                    <button id="copyButton" class="copy-btn" title="Copiar resposta">
+                        <i class="fas fa-copy"></i>
+                        Copiar
+                    </button>
+                </div>
+
+                <!-- Pergunta feita -->
+                <div class="question-display" id="questionDisplay">
+                    <strong>Sua pergunta:</strong>
+                    <span id="questionText"></span>
+                </div>
+
+                <!-- Resposta da IA -->
                 <div class="response-content" id="responseContent">
                     <!-- Resposta aparecerá aqui -->
+                </div>
+
+                <!-- Feedback de cópia -->
+                <div class="copy-feedback" id="copyFeedback" style="display: none;">
+                    <i class="fas fa-check"></i> Copiado para a área de transferência!
                 </div>
             </section>
 
@@ -66,6 +104,11 @@
                 <!-- Mensagens de erro aparecerão aqui -->
             </div>
         </main>
+
+        <!-- Footer com shortcuts -->
+        <footer class="footer">
+            <p><kbd>Ctrl</kbd> + <kbd>Enter</kbd> para enviar pergunta</p>
+        </footer>
     </div>
 
     <script src="script.js"></script>
